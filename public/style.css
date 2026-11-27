@@ -39,7 +39,8 @@ tr.club td { background: var(--accent-soft); font-weight: 600; }
 .team-card .label { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
 .team-card .rank { font-size: 32px; font-weight: 700; }
 .team-card .league { color: var(--muted); font-size: 13px; }
-.game { display: grid; grid-template-columns: 90px 1fr auto 1fr; gap: 8px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
+.game .h, .game .a { min-width: 0; overflow-wrap: anywhere; }
+.game { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); color: var(--text); }
 .game:hover { background: var(--accent-soft); text-decoration: none; }
 .game .date { color: var(--muted); font-size: 13px; }
 .game .h { text-align: right; }
@@ -80,7 +81,7 @@ svg text { fill: var(--muted); font-size: 11px; }
   .season-pick select { padding: 4px 6px; font-size: 14px; }
 }
 @media (max-width: 600px) {
-  .game { grid-template-columns: 1fr auto 1fr; }
+  .game { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .game .date { grid-column: 1 / -1; }
   .scoreboard .big { font-size: 32px; }
 }

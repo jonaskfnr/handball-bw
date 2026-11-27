@@ -24,7 +24,16 @@ weiter und aktualisiert die Daten.
 Verknüpfungen neu anlegen: `.\install-shortcuts.ps1` – mit `-Autostart` startet der Server zusätzlich bei jeder Anmeldung.
 Symbol neu erzeugen: `node tools/make-icons.mjs`.
 
-## Handy (Android)
+## Online-Version (Handy, überall)
+
+**https://jonaskfnr.github.io/handball-bw/**
+
+GitHub aktualisiert die Daten alle 3 Stunden automatisch (Workflow `.github/workflows/update.yml`),
+auch wenn der PC aus ist. Sofort aktualisieren: auf GitHub → Actions → „Daten aktualisieren & veröffentlichen“ → „Run workflow“.
+
+Aufs Handy: Adresse in Chrome öffnen → ⋮ → **„App installieren“** bzw. „Zum Startbildschirm hinzufügen“.
+
+## Handy im Heimnetz (ohne Internet-Hosting)
 
 Über die Verknüpfung läuft der Server im Heimnetz-Modus (`--lan`). Unten auf der Seite steht dann
 „Auf dem Handy (gleiches WLAN): http://192.168.…:4400“.
