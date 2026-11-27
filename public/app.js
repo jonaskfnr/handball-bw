@@ -115,7 +115,7 @@ function tableHtml(lg, { compact = false } = {}) {
     <tr><th class="num">#</th><th>Mannschaft</th><th class="num">Sp</th>${compact ? '' : '<th class="num">S</th><th class="num">U</th><th class="num">N</th>'}
     <th class="num">Tore</th><th class="num">Diff</th><th class="num">Punkte</th>${compact ? '' : '<th>Form</th>'}</tr>
     ${rows.map((r, i) => `<tr class="${isClub(r.team) ? 'club' : ''}">
-      <td class="num">${r.pos ?? i + 1}</td><td><a href="${href(`team/`)}${lg.id}/${enc(r.team)}">${esc(r.team)}</a></td><td class="num">${r.sp}</td>
+      <td class="num">${esc(r.pos ?? i + 1)}</td><td><a href="${href(`team/`)}${lg.id}/${enc(r.team)}">${esc(r.team)}</a></td><td class="num">${r.sp}</td>
       ${compact ? '' : `<td class="num">${r.s}</td><td class="num">${r.u}</td><td class="num">${r.n}</td>`}
       <td class="num">${r.tp}:${r.tm}</td><td class="num">${r.tp - r.tm > 0 ? '+' : ''}${r.tp - r.tm}</td><td class="num"><b>${r.pp}:${r.pm}</b></td>
       ${compact ? '' : `<td>${r.form.slice(-5).map((f) => `<span class="res ${f}">${f}</span>`).join(' ')}</td>`}</tr>`).join('')}
@@ -287,7 +287,7 @@ function pageGame(key) {
       <div><div class="big">${played(g) ? `${g.hg}:${g.ag}` : '–:–'}</div>${g.half ? `<div class="muted">Halbzeit ${g.half[0]}:${g.half[1]}</div>` : ''}</div>
       <div class="team"><a href="${href(`team/`)}${lg.id}/${enc(g.away)}">${esc(g.away)}</a></div></div>
       <p class="muted" style="text-align:center;margin:12px 0 0">${fmtDate(g.date)}, ${fmtTime(g.date)} Uhr · ${esc(g.venue)} · Spiel ${esc(g.no)}${r?.spectators ? ` · ${r.spectators} Zuschauer` : ''}
-      ${g.sgid ? ` · <a href="https://spo.handball4all.de/misc/sboPublicReports.php?sGID=${g.sgid}" target="_blank" rel="noopener">Spielbericht (PDF)</a>` : ''}</p></div>
+      ${/^\d+$/.test(g.sgid || '') ? ` · <a href="https://spo.handball4all.de/misc/sboPublicReports.php?sGID=${g.sgid}" target="_blank" rel="noopener">Spielbericht (PDF)</a>` : ''}</p></div>
     ${r?.events?.length && !reportComplete(g, r) ? '<div class="card muted">Hinweis: Der Spielbericht ist unvollständig. Die Ereignisse ergeben nicht genau den Endstand, deshalb können die Statistiken für dieses Spiel leicht abweichen.</div>' : ''}
     ${r?.events?.length ? `<div class="card"><h2>Torverlauf</h2>${flowChart(r)}</div>
       <div class="grid">${lineup('home', g.home)}${lineup('away', g.away)}</div>
@@ -385,6 +385,7 @@ document.addEventListener('click', async (ev) => {
 });
 
 window.addEventListener('hashchange', async () => { await render(); window.scrollTo(0, 0); });
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');
 (async () => {
   await loadIndex();
   await render();

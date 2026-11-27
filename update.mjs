@@ -103,7 +103,7 @@ async function buildSeason(raw) {
     let n = 0;
     for (const g of lg.games) {
       let detail = null;
-      if (g.sgid) {
+      if (/^\d+$/.test(g.sgid || '')) {
         const pdf = path.join(CACHE, `r-${g.sgid}.pdf`);
         try {
           if (!OFFLINE && await download(`https://spo.handball4all.de/misc/sboPublicReports.php?sGID=${g.sgid}`, pdf)) await sleep(250);
@@ -116,7 +116,7 @@ async function buildSeason(raw) {
       const res = g.result.match(/(\d+)\s*:\s*(\d+)/);
       games.push({ key, no: g.no, date: toIso(g.when), venue: venues[g.no] || (g.hall ? `Halle ${g.hall}` : ''),
         homeShort: g.homeShort, awayShort: g.awayShort, hg: res ? +res[1] : null, ag: res ? +res[2] : null,
-        note: g.note, half: detail?.half || null, sgid: g.sgid, hasReport: !!detail?.events?.length });
+        note: g.note, half: detail?.half || null, sgid: /^\d+$/.test(g.sgid || '') ? g.sgid : null, hasReport: !!detail?.events?.length });
     }
     for (const g of games) { g.home = shortToFull[g.homeShort] || g.homeShort; g.away = shortToFull[g.awayShort] || g.awayShort; }
     const clubShort = games.map((g) => [g.homeShort, g.awayShort]).flat().find((t) => cfg.clubPattern && new RegExp(cfg.clubPattern, 'i').test(t)) || '';
