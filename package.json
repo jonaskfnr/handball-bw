@@ -1,0 +1,13 @@
+{
+  "name": "handball-bw",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Ergebnisse und Statistiken der Senioren-Ligen von SG Stutensee-Weingarten (BWHV)",
+  "scripts": {
+    "start": "node serve.mjs",
+    "update": "node update.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

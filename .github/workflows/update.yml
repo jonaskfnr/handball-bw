@@ -1,0 +1,59 @@
+# Holt alle 3 Stunden die neuesten Ergebnisse und Spielberichte und veröffentlicht die Seite auf GitHub Pages.
+name: Daten aktualisieren & veröffentlichen
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # alle 3 Stunden (UTC)
+  workflow_dispatch:          # manuell: Actions → „Run workflow“
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: pdftotext installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      # Zwischenspeicher (Spielbericht-PDFs, abgeschlossene Saisons, letzte Daten) zwischen den Läufen behalten
+      - uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            public/data
+          key: hb-cache-${{ github.run_id }}
+          restore-keys: hb-cache-
+
+      - name: Daten holen und auswerten
+        run: node update.mjs
+        env:
+          TZ: Europe/Berlin
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
